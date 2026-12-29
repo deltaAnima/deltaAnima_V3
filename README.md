@@ -139,16 +139,26 @@ This is an architecture showcase, not a one-click install. deltaAnima is a self-
 
 ### Team
 
-| Contributor | Role |
-|---|---|
-| **Justin (JunHyeok Choi)** | Project lead and lead systems engineer: overall architecture, edge gateway, orchestrator, Fuli, deltaEGO emotion engine |
-| **Jay** | TTS model training and server, ESXi and FortiGate network design, OpenJEV emotion classifier port |
-| **Mark** | Speech-to-text |
-| **snowing** | 3D avatar modeling |
-| **Hyolim Lim (임효림)** | 2D concept art |
+| Contributor | Role | Links |
+|---|---|---|
+| **Justin (JunHyeok Choi)** | Project lead & lead systems engineer: overall architecture, edge gateway, orchestrator, Fuli, deltaEGO emotion engine, Unity client, *Library of Ruina* MCP integration | — |
+| **Jay** | Infrastructure & network design (VMware ESXi, FortiGate), TTS model training & server ([Qwen3-TTS](https://github.com/jayng9663/Qwen3-TTS)) | [GitHub](https://github.com/jayng9663) · [Website](https://jay.ng/) |
+| **Trong Long Tran** | Speech-to-text server & pipeline ([Agarlia-ears](https://github.com/Longisrealll/Agarlia-ears)) | [GitHub](https://github.com/Longisrealll) |
+| **Snowing** | 3D avatar modeling | [X (@Sangja_3d)](https://x.com/Sangja_3d) |
+| **HyoRim (임효림)** | 2D character concept art | [LinkedIn](https://www.linkedin.com/in/%ED%9A%A8%EB%A6%BC-%EC%9E%84-51442a398/) |
+
+### Models & external services
+
+- **Persona LLM:** `stien95/Qwen4-35B-A3B-Uncensored-NVFP4` (served via SGLang)
+- **Compaction & auxiliary LLM:** `Gemma4-12b` (Gemma 4 12B)
+- **Retrieval & emotion models:** EmbeddingGemma 2, Qwen3-Reranker, OpenDecider
+- **Speech-to-text:** [Longisrealll/Agarlia-ears](https://github.com/Longisrealll/Agarlia-ears) (custom STT server)
+- **Text-to-speech:** [jayng9663/Qwen3-TTS](https://github.com/jayng9663/Qwen3-TTS) (custom Qwen3-TTS server)
 
 ### Third-party work
 
-- The game integration builds on [hongyue0721/lorAI-mcp](https://github.com/hongyue0721/lorAI-mcp) by hongyue0721 (MIT License). The mod, the MCP server and its tools are the original author's work. The deltaAnima fork adds HTTP transports.
-- The emotion vocabulary uses the NRC Valence, Arousal, and Dominance (VAD) Lexicon. The data is not distributed here.
-- *Library of Ruina* belongs to its developer. This is an unofficial fan project.
+- **Game integration:** Based on [hongyue0721/lorAI-mcp](https://github.com/hongyue0721/lorAI-mcp) by hongyue0721 (MIT License). The mod, MCP server, and tools are the original author's work; the deltaAnima fork adds HTTP transports.
+- **Unity packages:** [lilToon](https://github.com/lilxyzw/lilToon) (MIT License) for avatar shading; [NativeWebSocket](https://github.com/endel/NativeWebSocket) (Apache-2.0) for WebSocket networking.
+- **Core open-source stack:** SGLang, llama.cpp, FAISS, Kiwi (Korean morphological analyzer), FastMCP, FastAPI, tokio, and tokio-tungstenite.
+- **Emotion lexicon:** Uses the NRC Valence, Arousal, and Dominance (VAD) Lexicon. The dataset is not redistributed here.
+- **Game IP:** *Library of Ruina* is the property of Project Moon. This is an unofficial fan project and is not affiliated with Project Moon.

@@ -189,8 +189,8 @@ The project has no automated tests. An offline mock driver in the debug window p
 
 ## Credits and third-party content
 
-- 3D avatar modeling: snowing
-- 2D concept art: Hyolim Lim (임효림)
+- 3D avatar modeling: [Snowing](https://x.com/Sangja_3d) (`@Sangja_3d`)
+- 2D character concept art: [HyoRim (임효림)](https://www.linkedin.com/in/%ED%9A%A8%EB%A6%BC-%EC%9E%84-51442a398/)
 - [lilToon](https://github.com/lilxyzw/lilToon) (MIT): avatar shader
 - [NativeWebSocket](https://github.com/endel/NativeWebSocket) (Apache-2.0)
 
