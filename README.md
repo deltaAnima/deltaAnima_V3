@@ -8,16 +8,16 @@ Most AI characters start every conversation from zero, and their personality is 
 
 ## Demo
 
-<!--
-  Before publishing: replace MAIN_DEMO_ID, VOICE_CLIP_ID, GAME_CLIP_ID and AGENT_CLIP_ID with YouTube video IDs.
-  Each ID appears twice: once in the thumbnail URL and once in the link.
--->
+| Voice chat, barge-in & live telemetry | Autonomous *Library of Ruina* play (MCP) |
+|:---:|:---:|
+| [![Voice chat and barge-in demo](https://img.youtube.com/vi/4zXmSKqgxSU/hqdefault.jpg)](https://www.youtube.com/watch?v=4zXmSKqgxSU) | [![Autonomous Library of Ruina gameplay demo](https://img.youtube.com/vi/Mw141ns6UOw/hqdefault.jpg)](https://www.youtube.com/watch?v=Mw141ns6UOw) |
+| Real-time voice conversation, mid-sentence barge-in, live VAD mood & telemetry | Direct MCP state polling, event-diff battle commentary, pauses on user voice |
 
-[![Full demo video](https://img.youtube.com/vi/MAIN_DEMO_ID/maxresdefault.jpg)](https://www.youtube.com/watch?v=MAIN_DEMO_ID)
+### Interface preview
 
-| Voice chat and barge-in | Playing Library of Ruina | Background task and follow-up |
-|:---:|:---:|:---:|
-| [![Voice chat clip](https://img.youtube.com/vi/VOICE_CLIP_ID/hqdefault.jpg)](https://www.youtube.com/watch?v=VOICE_CLIP_ID) | [![Gameplay clip](https://img.youtube.com/vi/GAME_CLIP_ID/hqdefault.jpg)](https://www.youtube.com/watch?v=GAME_CLIP_ID) | [![Background task clip](https://img.youtube.com/vi/AGENT_CLIP_ID/hqdefault.jpg)](https://www.youtube.com/watch?v=AGENT_CLIP_ID) |
+| Companion mode (chat + telemetry HUD) | Broadcast mode (clean capture + HUD) |
+|:---:|:---:|
+| ![Companion mode](assets/unity-companion.webp) | ![Broadcast mode](assets/unity-broadcast.webp) |
 
 **Earlier demo** (previous version):
 
