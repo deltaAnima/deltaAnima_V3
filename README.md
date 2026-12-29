@@ -34,28 +34,19 @@ https://github.com/user-attachments/assets/58ccae23-5b89-4013-8cbe-ad9e223b61b3
 
 ## End-to-end voice latency
 
-<!--
-  Where to read each value:
-    STT, TTS first audio, End to end   Unity telemetry HUD (key T): STT, TTS, E2E
-    Memory and mood                    orchestrator log, gather time per turn
-    LLM first token                    Control Tower (/ui), persona TTFT p50 / p95
-    LLM full reply                     orchestrator log, LLM latency per turn
-    Playback start                     Unity: first chunk buffered to first audible sample
-  The HUD's "LLM" value covers memory, prompt, full reply and network together.
-  If tts_streaming_chunks is on, replace "LLM full reply" with the time to the first sentence.
--->
-
 | Stage | Measured | p50 | p95 |
 |---|---|---:|---:|
-| Speech-to-text | End of speech → transcript | _TBD_ | _TBD_ |
-| Memory and mood (Fuli) | Recall and mood update | _TBD_ | _TBD_ |
-| LLM first token | Request → first token | _TBD_ | _TBD_ |
-| LLM full reply | Request → last token | _TBD_ | _TBD_ |
-| TTS first audio | Reply received → first audio chunk | _TBD_ | _TBD_ |
-| Playback start (Unity) | First chunk → first audible sample | _TBD_ | _TBD_ |
-| **End to end** | **End of speech → first audible sample** | **_TBD_** | **_TBD_** |
+| Speech-to-text | PTT release (`audio_end`) → transcript | 299 ms | 354 ms |
+| Memory and mood (Fuli) | Parallel recall (`v1`) and mood update | 375 ms | 449 ms |
+| LLM first token | Request → first token (TTFT) | 105 ms | 116 ms |
+| LLM full reply | Request → last token | 430 ms | 515 ms |
+| TTS first audio | Reply received → first audio chunk | 221 ms | 235 ms |
+| Playback start (Unity) | First chunk → first audible sample | 97 ms | 104 ms |
+| **End to end** | **PTT release → first audible sample** | **1,432 ms** | **1,581 ms** |
 
-_Test setup: TBD turns, TBD models, TBD hardware._ "LLM full reply" includes the first token. By default, speech synthesis starts when the reply is complete. Sentence-by-sentence synthesis is available as an option.
+_Test setup: 22 Unity / 23 orchestrator voice turns (after 3 warmup turns; 0 degraded Fuli searches, timeouts, or audio overlaps). Models: `stien95/Qwen4-35B-A3B-Uncensored-NVFP4` on SGLang (RTX 5090), `EmbeddingGemma 2` + `Qwen3-Reranker-0.6B` (RTX 3050), `opendecider-small` + custom STT/TTS (RTX 3090 #2). Config: `memory.backend: v1`, `cold_recall.enabled: true`, `tts_streaming_chunks: false`._
+
+"LLM full reply" includes the first token. "Playback start" and "End to end" include Unity's estimated audio output buffer latency (~85 ms). By default, speech synthesis starts when the reply is complete; sentence-by-sentence synthesis (`tts_streaming_chunks`) is available as an option.
 
 **Baseline:** the previous version took about 1.6 s in a single measured voice turn: 273 ms for speech-to-text, ~814 ms for memory, emotion, reply and save, and ~509 ms to the first audio. The current version sends the reply before it saves the turn.
 
